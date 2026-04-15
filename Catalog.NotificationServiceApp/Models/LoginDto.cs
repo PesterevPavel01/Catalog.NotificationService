@@ -1,0 +1,8 @@
+﻿namespace Catalog.NotificationServiceApp.Models;
+
+public sealed record LoginDto
+{
+    public required string UserName { get; set; }
+
+    public required string Password { get; set; }
+}

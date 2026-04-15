@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Catalog.NotificationServiceApp.Views.AboutPage"
+             xmlns:viewModels ="clr-namespace:CatalogNotificationService.ViewModels"
+             x:DataType="viewModels:AboutPageViewModel"
+             x:Name="this"
+             Title="{Binding Title}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            EventName="Loaded"
+            Command="{Binding GetVersionCommand}"
+            BindingContext="{Binding Source={x:Reference this}, Path=BindingContext}"/>
+    </ContentPage.Behaviors>
+
+    <Grid IsVisible="{Binding IsNotBusy}">
+
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <VerticalStackLayout Margin="4" HorizontalOptions="Center" VerticalOptions="Center">
+            <Label Style="{StaticResource Headline}" Text="Каталог. Сервис уведомлений"/>
+            <Label Style="{StaticResource SubHeadline}" Text="Pesterev Pavel SOFT © 2026"/>
+            <Label Style="{StaticResource Headline}" Text="{Binding UiVersion, StringFormat='UI v{0}'}" />
+            <Label Style="{StaticResource Headline}" Text="{Binding AppVersion.Version, StringFormat='API v{0}'}" />
+        </VerticalStackLayout>
+        
+        <HorizontalStackLayout Grid.Row="1"  Margin="4" HorizontalOptions="Center" VerticalOptions="Center">
+            <Label Style="{StaticResource SmallLabel}" Text="{Binding AppVersion.Branch}" Margin="0,0,4,0" />
+            <Label Style="{StaticResource SmallLabel}" Text="{ Binding AppVersion.Commit}"/>
+        </HorizontalStackLayout>
+
+        <ActivityIndicator Grid.Row="0" IsVisible="{Binding IsBusy}"
+                       IsRunning="{Binding IsBusy}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+    </Grid>
+    
+</ContentPage>

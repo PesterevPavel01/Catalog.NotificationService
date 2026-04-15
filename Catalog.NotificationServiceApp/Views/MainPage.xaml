@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Catalog.NotificationServiceApp.Views.MainPage"
+             xmlns:viewModels ="clr-namespace:Catalog.NotificationServiceApp.ViewModels"
+             x:DataType="viewModels:MainPageViewModel"
+             x:Name="this"
+             Title="{Binding Title}">
+
+    <ContentPage.Behaviors>
+        <toolkit:EventToCommandBehavior
+            EventName="Loaded"
+            Command="{Binding GetMessageHistoryCommand}"
+            BindingContext="{Binding Source={x:Reference this}, Path=BindingContext}"/>
+    </ContentPage.Behaviors>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <CollectionView x:Name="MessagesCollectionView"
+                        Grid.Row="0"
+                        ItemsSource="{Binding Items}"
+                        SelectionMode="None"
+                        Margin="4,8">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10">
+                    <Label Text="Нет сообщений"
+                           FontSize="16"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Нажмите 'Обновить сообщения' для загрузки"
+                           FontSize="14"
+                           TextColor="LightGray"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10,8"
+                            Margin="4,4"
+                            BackgroundColor="White"
+                            StrokeThickness="1"
+                            Stroke="LightGray"
+                            StrokeShape="RoundRectangle 5">
+
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition Height="auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Row="0" 
+                                   Grid.Column="0"
+                                   Text="{Binding Title}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="Black"
+                                   LineBreakMode="WordWrap"/>
+
+                            <Label Grid.Row="0" 
+                                   Grid.Column="1"
+                                   Text="{Binding CreatedAtLocal, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
+                                   FontSize="12"
+                                   TextColor="Gray"
+                                   HorizontalOptions="End"/>
+
+                            <Label Grid.Row="1" 
+                                   Grid.ColumnSpan="2"
+                                   Text="{Binding Content}"
+                                   FontSize="14"
+                                   TextColor="Black"
+                                   LineBreakMode="WordWrap"
+                                   Margin="0,4,0,0"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Grid.Row="1" 
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Spacing="8"
+                               Margin="16,8">
+            
+            <Button Text="Перезагрузить"
+                    Command="{Binding GetMessageHistoryCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    WidthRequest="160"
+                    HeightRequest="40"
+                    VerticalOptions="Center"/>
+            
+            <Button Text="О программе"
+                    Command="{Binding GotoAboutCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    WidthRequest="160"
+                    HeightRequest="40"
+                    VerticalOptions="Center"/>
+            
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="2" 
+                               HorizontalOptions="Center"
+                               VerticalOptions="End"
+                               Padding="0,10">
+            
+            <Label Text="Pesterev Pavel SOFT @ 2026"
+                   FontSize="12"
+                   TextColor="Gray"/>
+            
+        </HorizontalStackLayout>
+
+    </Grid>
+</ContentPage>
